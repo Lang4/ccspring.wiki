@@ -128,7 +128,7 @@ private:
 template<typename T>
 T Singleton<T>::o;
 ```
-以上就是factory 的代码实现了名字与实现的绑定，但是我们如何从配置文件中指定具体的实现呢？我们需要将ObjectFactory::init里实现的注册方式，通过配置去指定，也是我们为什么没用if-else 来产出对象的原因，如果到此你绝对没必要使用配置，也可以，满足你项目需求即可，我们这里通过XML来加载，一个名字可以对应其他的实现，ActionImp 可能对应的是 ActionImp_0的实现，需要引入别名机制
+以上就是factory 的代码实现了名字与实现的绑定，但是我们如何从配置文件中指定具体的实现呢？我们需要将ObjectFactory::init里实现的注册方式，通过配置去指定，也是我们为什么没用if-else 来产出对象的原因，如果你项目不需要XML去管理对象的产生也行，单我们这里通过XML来加载，一个名字可以对应其他的实现，ActionImp 可能对应的是 ActionImp_0的实现，引入了别名机制
 ```c++
 class ObjectFactory {
 public:    
