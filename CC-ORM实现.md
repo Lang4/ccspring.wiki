@@ -26,7 +26,7 @@ else
 if (tobject->read("where a=100"))
 {
     // 使用where 语句获取数据
-    tobject 数据与表 中同步
+     // 将数据库中表的数据赋值给tobject
 }
 else {
    tobject.printErrors();
@@ -34,7 +34,7 @@ else {
 if (tobject.write("where a=100))
 {
     // 使用where语句更新表
-    // 表中数据 与tobject一致
+    // 将tobject 数据库中表数据更新到数据库中
 }
 else {
     tobject.printErrors();
