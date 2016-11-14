@@ -191,8 +191,6 @@ private:
   YourInterface your;
   your->doAction(); // 调用实现的具体方法
 // 定义配置
-  <config>
-      <bean name="YourImp" class="YourImp_0"/>
-  </config>
+  <config><bean name="YourImp" class="YourImp_0"/></config>
 ```
 
