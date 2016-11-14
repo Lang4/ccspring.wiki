@@ -130,7 +130,7 @@ T Singleton<T>::o;
 ```
 以上就是factory 的代码实现了名字与实现的绑定，但是我们如何从配置文件中指定具体的实现呢？我们需要将ObjectFactory::init里实现的注册方式，通过配置去指定，也是我们为什么没用if-else 来产出对象的原因，如果你项目不需要XML去管理对象的产生也行，单我们这里通过XML来加载，一个名字可以对应其他的实现，ActionImp 可能对应的是 ActionImp_0的实现，引入了别名机制
 ```c++
-class ObjectFactory {
+class ObjectFactory : public Singleton<ObjectFactory>{
 public:    
     void init()
     {
@@ -154,9 +154,10 @@ public:
     }
 
 private:
-    std::unordered_map<std::string,Implement*> _imps; // 当前存储
+    static std::unordered_map<std::string,Implement*> _imps; // 当前存储
     std::unordered_map<std::string,std::string> _alias_imps; // 当前别名 
 };
+std::unordered_map<std::string,Implement*> ObjectFactory::imps;
 ```
 配置
 ```xml
@@ -166,8 +167,20 @@ private:
 ```
 解析配置构建 ActiomImp 与 ActiomImp_0 等得键值对即可. 每次扩展实现的时候都需要在Init里填写代码，也是蛮费时的，我们需要外部注册。利用全局对象来外部构建
 ```c++
+template<typename T>
+class AutoRegisterCreator{
+public:
+    AutoRegisterCreator(const char *name)
+    {
+        ObjectFactory::imps[name] = new T();
+    }
+};
 
+#define IMP(name,CLASS) AutoRegisterCreator<T> CLASS#TT(name) 
+
+//会在ObjectFactory::instance()->init 之前调用这个构造函数 从而完成自动外部注册，不用再init里加注册代码了
 ```
+
 这里就基本完成的csspring的框架.那么csspring的框架将如何使用呢？
 
 ```c++
@@ -194,3 +207,4 @@ private:
   <config><bean name="YourImp" class="YourImp_0"/></config>
 ```
 
+为啥如此复杂的使用和创建对象呢？ 为的使项目的去依赖，如果你觉得需要 可以试试。
