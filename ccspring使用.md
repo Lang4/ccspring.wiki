@@ -28,7 +28,19 @@ class User {
 int gold;
 int data;
 int pos;
+void doQuest();
+void doExchange();
+void doWalk();
 };
 ```
-问题真的来了,这三个东西是3个人写的，每个人的工作进度不一样，得等其他人的实现，SVN提交时也或多或少的冲突，User的无限膨胀，我们这里就好解决了。首先是专用数据的隐藏，二是接口实现的无关性。
+问题真的来了,这三个东西是3个人写的，每个人的工作进度不一样，得等其他人的实现，SVN提交时也或多或少的冲突，User的无限膨胀，代码也变得越来越丑。我们这里就好解决了。首先是专用数据的隐藏，二是接口实现的无关性。
+```
+class User{
+   IQuest quest;
+   IExchange change;
+   IWalk walk;
+};
+```
+作为User的开发者，我定义好接口类和需求， 然后自己组织逻辑，  具体的实现等待其他的制作，但是User的逻辑还可以继续开发。
+
 
