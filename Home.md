@@ -87,7 +87,8 @@ public:
     }    
 }; 
 
-// ActionImp 需要 继承ImplementCreator 其实就是为了你少写个 clone() 函数 你 继承Implement 实现 clone 函数也可以 
+// ActionImp 需要 继承ImplementCreator 
+// 其实就是为了你少写个 clone() 函数 你 继承Implement 实现 clone 函数也可以 
 class ActionImp:public IAction,public ImplementCreator<ActiomImp> {
 // 具体的实现
 };
@@ -103,7 +104,7 @@ public:
          }
          return 0;
     }
-    -- 初始化的时候放入具体的实现
+    //初始化的时候放入具体的实现
     void init()
     {
          _imps["ActionImp"] = new ActionImp();
