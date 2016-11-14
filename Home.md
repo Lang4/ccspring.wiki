@@ -165,7 +165,7 @@ std::unordered_map<std::string,Implement*> ObjectFactory::imps;
      <bean name="ActionImp" class="ActionImp_0"/> <!--当前指定 ActiomImp 的实现为ActionImp_0-->
   </config>
 ```
-解析配置构建 ActiomImp 与 ActiomImp_0 等得键值对即可. 每次扩展实现的时候都需要在Init里填写代码，也是蛮费时的，我们需要外部注册。利用全局对象来外部构建
+解析配置构建 ActiomImp 与 ActiomImp_0 等得键值对即可,这部分你可以查看代码. 每次扩展实现的时候都需要在Init里填写代码，也是蛮费时的，我们需要外部注册。利用全局对象来外部构建
 ```c++
 template<typename T>
 class AutoRegisterCreator{
