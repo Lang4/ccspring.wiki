@@ -31,7 +31,7 @@ if (tobject->read("where a=100"))
 else {
    tobject.printErrors();
 }
-if (tobject.write("where a=100))
+if (tobject.write("where a=100"))
 {
     // 使用where语句更新表
     // 将tobject 数据库中表数据更新到数据库中
