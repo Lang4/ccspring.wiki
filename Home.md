@@ -21,8 +21,8 @@ public:
 	}
 	virtual ~Interface()
 	{
-		if (_buffer) delete static_cast<T*>((void*)_buffer); // 注意并不是直接delete _buffer ，若是将无法调用实现的析构
-		_buffer = 0;
+                // 注意并不是直接delete _buffer ，若是将无法调用实现的析构
+		if (_buffer) delete static_cast<T*>((void*)_buffer); _buffer = 0;
 	}
 protected:
 	void* _buffer; // 具体实现类 所使用 的空间
