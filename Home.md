@@ -64,10 +64,67 @@ void IAction::imp(const char *name)
 ```
 这也是一种方法，很LOW，如果你觉得够用就这样用，但是我们希望代码少做这些 If Else 写一个基础的工厂来生产这些对象 
 ```c++
-void IAction::imp(const chr *name)
+void IAction::imp(const char *name)
 {
-     _buffer = ObjectFactory::create(name); // 这样是不是更好？ 
+     _buffer = ObjectFactory::instance()->create(name); // 这样是不是更好？ 
 }
 ```
 如何实现这样的ObjectFactory 呢？
 
+最简单的办法 就是 ObjectFactory 根据名字分发生产对象，就是if else 的方式，我们这里通过hashmap 存放相关实现，通过名字抽选出具体的产出类，然后clone 生成当前对象
+```c++
+class Implement{
+public:
+    // 容器中存放相关不同实现的对象
+    virtual void *clone(){return 0;};
+}
+template<typename T>
+class Implement : public Implement{
+public:
+    T *clone()
+    {
+        return new T();
+    }    
+}; 
+
+// ActionImp 需要 继承ImplementCreator 其实就是为了你少写个 clone() 函数 你 继承Implement 实现 clone 函数也可以 
+class ActionImp:public IAction,public ImplementCreator<ActiomImp> {
+// 具体的实现
+};
+
+class ObjectFactory : public Singleton<ObjectFactory>{
+public:
+    Implement* create(const char *name)
+    {
+         auto it = imps.find(name);
+         if (it != imps.end())
+         {
+              return it->second->clone();
+         }
+         return 0;
+    }
+    -- 初始化的时候放入具体的实现
+    void init()
+    {
+         _imps["ActionImp"] = new ActionImp();
+    }
+private:
+    std::unordered_map<std::string,Implement*> _imps;
+}
+```
+上面的Singleton的代码如下
+```c++
+template<typename T>
+class Singleton {
+public:
+    static T* instance()
+    {
+         return &o;
+    }
+private:
+    static T o;
+}
+template<typename T>
+T Singleton<T>::o;
+```
+以上就是factory 的代码实现了名字与实现的绑定，但是我们如何从配置文件中指定具体的实现呢？
