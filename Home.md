@@ -128,4 +128,71 @@ private:
 template<typename T>
 T Singleton<T>::o;
 ```
-以上就是factory 的代码实现了名字与实现的绑定，但是我们如何从配置文件中指定具体的实现呢？
+以上就是factory 的代码实现了名字与实现的绑定，但是我们如何从配置文件中指定具体的实现呢？我们需要将ObjectFactory::init里实现的注册方式，通过配置去指定，也是我们为什么没用if-else 来产出对象的原因，如果到此你绝对没必要使用配置，也可以，满足你项目需求即可，我们这里通过XML来加载，一个名字可以对应其他的实现，ActionImp 可能对应的是 ActionImp_0的实现，需要引入别名机制
+```c++
+class ObjectFactory {
+public:    
+    void init()
+    {
+        _imps["ActionImp_0"] = new ActionImp();
+        _imps["ActionImp_1"] = new ActionImp();
+
+        XmlObjectFactory::createAllCreator(); // 通过XmlObjectFactory 来指定当前名字 所对应的真正的Implements    
+   }
+   Implement* create(const char *name)
+    {
+         auto it = _alias_imps.find(name);
+         if (it != _alias_imps.end())
+         {
+              auto real_it = _imps.find(it->second);
+              if (real_it != _imps.end())
+              {
+                   return real_it->second->clone();
+              } 
+         } 
+         return 0;
+    }
+
+private:
+    std::unordered_map<std::string,Implement*> _imps; // 当前存储
+    std::unordered_map<std::string,std::string> _alias_imps; // 当前别名 
+};
+```
+配置
+```xml
+   <config> 
+     <bean name="ActionImp" class="ActionImp_0"/> <!--当前指定 ActiomImp 的实现为ActionImp_0-->
+  </config>
+```
+解析配置构建 ActiomImp 与 ActiomImp_0 等得键值对即可. 每次扩展实现的时候都需要在Init里填写代码，也是蛮费时的，我们需要外部注册。利用全局对象来外部构建
+```c++
+
+```
+这里就基本完成的csspring的框架.那么csspring的框架将如何使用呢？
+
+```c++
+// 初始化ccspring
+  ccs::ObjectFactory::instance()->init();
+// 需要定义接口
+  class YourInterface : public Interface<YourInterface> {
+  public:
+      virtual void doAction(){};
+  };
+// 约定实现的字符串
+  YourInterface logic;
+  logic.imp("YourImp");
+// 定义实现
+  class YourImplement:pulic Implement<YourImplement> {
+  public:
+      void doAction(){}
+  };
+   IMP("YourImp_0",YourImplement); // 指定当前实现的名字   
+// 使用接口
+  YourInterface your;
+  your->doAction(); // 调用实现的具体方法
+// 定义配置
+  <config>
+      <bean name="YourImp" class="YourImp_0"/>
+  </config>
+```
+
