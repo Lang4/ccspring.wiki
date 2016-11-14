@@ -11,3 +11,10 @@ ARHCIVE_IMP(Object)
      BIND(a,1); // 将1号位置 给a使用
 }
 ```
+
+需要定义个Stream 将class变成这个Stream对象,Stream 可以输出不同的格式 (二进制或者文本)
+```cc
+class Stream {
+
+};
+```
