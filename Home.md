@@ -178,8 +178,9 @@ public:
 
 #define IMP(name,CLASS) AutoRegisterCreator<T> CLASS#TT(name) 
 
-//会在ObjectFactory::instance()->init 之前调用这个构造函数 从而完成自动外部注册，不用再init里加注册代码了
+
 ```
+会在ObjectFactory::instance()->init 之前调用这个构造函数 从而完成自动外部注册，不用再init里加注册代码了
 
 这里就基本完成的csspring的框架.那么csspring的框架将如何使用呢？
 
