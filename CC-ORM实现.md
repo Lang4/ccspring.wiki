@@ -56,7 +56,7 @@ else {
 ```
 这样操作是不是方便很多了？ 不用编写sql 只要绑定表 和 字段 就能完成 创建 更新 删除 读取 等操作 数据库的操作没有简单的，封装也不容易，我们提供这样的接口，必然要尽力思虑周全，保证数据库操作的健壮性，我们也设定要拥有数据库连接池，故障提示。
 
-连接池的实现
+数据库连接封装
 ```cc
 class IDBConnection :public Interface<IDBConnection>{
 public:
@@ -88,7 +88,7 @@ private:
     std::list<IDBConnection> _conns;
 };
 ```
-数据库访问
+数据库封装
 ```cc
 class IDB:public Interface<IDB> {
 public:
