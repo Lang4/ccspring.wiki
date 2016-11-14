@@ -34,5 +34,36 @@ protected:
 class IAction:public Interface<IAction> {
 public:
     virtual void doSometing(){}; // 空实现 必须是虚函数
+    virtual ~IAction(){}; // 务必加上
+    void imp(const char *name); // 指定使用实现的类
 };
 ```
+
+我们来定义一个实现
+```c++
+class ActionImp:public IAction {
+public:
+    void doSometing(){
+        printf("dosometing"); // 就输出字符串
+    }
+};
+```
+我们怎么将 IAction 与 ActionImp 对应呢？简单的方式，为IAction 提供一个方法,在这个方法里 指定具体的实现
+```c++
+void IAction::imp(const char *name)
+{
+     if (name == "ActionImp")
+     {
+         _buffer = new ActionImp(); // 根据字符串来产生不同的实现
+     }
+}
+```
+这也是一种方法，很LOW，如果你觉得够用就这样用，但是我们希望代码少做这些 If Else 写一个基础的工厂来生产这些对象 
+```c++
+void IAction::imp(const chr *name)
+{
+      _buffer = ObjectFactory::create(name); // 这样是不是更好？ 
+}
+```
+如何实现这样的ObjectFactory 呢？
+
